@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PastPaperHub.lk | Sri Lankan Past Papers Library</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom scrollbar for clean look */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-purple-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-extrabold text-lg tracking-tight text-slate-900 dark:text-white">PastPaper<span class="text-brand-600 dark:text-brand-400">Hub.lk</span></span>
+                        <span class="hidden sm:block text-[10px] font-medium text-slate-500 dark:text-slate-400 -mt-1">සිංහල • English • தமிழ்</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <button onclick="quickFilterExam('All')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Home</button>
+                    <button onclick="quickFilterExam('A/L')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">G.C.E. A/L</button>
+                    <button onclick="quickFilterExam('O/L')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">G.C.E. O/L</button>
+                    <button onclick="quickFilterExam('Grade 5')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Grade 5</button>
+                    <button onclick="quickFilterExam('Term Tests')" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Term Tests</button>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Dark Mode Toggle -->
+                    <button id="themeToggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
+                    </button>
+                    <!-- Upload Paper Button -->
+                    <button onclick="openUploadModal()" class="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm hover:shadow transition-all active:scale-95">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Upload Paper</span>
+                        <span class="sm:hidden">Upload</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-50/70 to-slate-50 dark:from-slate-900 dark:to-slate-950 border-b border-slate-200/70 dark:border-slate-800/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+            <div class="max-w-3xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100/80 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Free Sri Lankan Education Archive • නොමිලේ ප්‍රශ්න පත්‍ර
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                    Find Sri Lankan <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-purple-600 dark:from-brand-400 dark:to-purple-400">Past Papers</span> & Marking Schemes
+                </h1>
+                <p class="mt-3 sm:mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                    Download G.C.E. A/L, O/L, Grade 5 Scholarship, and Provincial Term Test papers instantly in Sinhala, English, and Tamil mediums. ඔබට අවශ්‍ය ප්‍රශ්න පත්‍ර පහසුවෙන් සොයාගන්න.
+                </p>
+
+                <!-- Live Search Bar -->
+                <div class="mt-7 max-w-2xl mx-auto relative">
+                    <div class="relative flex items-center">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 pointer-events-none"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="Search by subject, year, exam (e.g., Combined Maths 2024, O/L Science)..." 
+                            class="w-full pl-12 pr-12 py-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-lg shadow-slate-200/50 dark:shadow-none focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm sm:text-base text-slate-900 dark:text-white placeholder:text-slate-400"
+                        >
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-4 p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats Bar -->
+                <div class="mt-8 grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto">
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <div id="statTotalPapers" class="text-xl sm:text-2xl font-extrabold text-brand-600 dark:text-brand-400">0</div>
+                        <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Total Papers</div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <div id="statMarkingSchemes" class="text-xl sm:text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+                        <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Marking Schemes</div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3 sm:p-4 shadow-sm">
+                        <div id="statDownloads" class="text-xl sm:text-2xl font-extrabold text-purple-600 dark:text-purple-400">12.4K+</div>
+                        <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">Free Downloads</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Filter Controls Card -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Exam Tabs -->
+                <div class="flex flex-wrap items-center gap-2" id="examTabs">
+                    <button data-exam="All" class="exam-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-brand-600 text-white shadow-sm">All Exams</button>
+                    <button data-exam="A/L" class="exam-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">A/L</button>
+                    <button data-exam="O/L" class="exam-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">O/L</button>
+                    <button data-exam="Grade 5" class="exam-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Grade 5</button>
+                    <button data-exam="Term Tests" class="exam-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">Term Tests</button>
+                </div>
+
+                <!-- Dropdown Filters -->
+                <div class="grid grid-cols-2 sm:flex sm:items-center gap-3">
+                    <select id="subjectFilter" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="All">All Subjects</option>
+                    </select>
+
+                    <select id="mediumFilter" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="All">All Mediums</option>
+                        <option value="Sinhala">Sinhala</option>
+                        <option value="English">English</option>
+                        <option value="Tamil">Tamil</option>
+                    </select>
+
+                    <select id="yearFilter" class="col-span-2 sm:col-span-1 px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="All">All Years</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Header -->
+        <div class="flex items-center justify-between mb-5">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span>Available Papers</span>
+                <span id="resultsCount" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">0</span>
+            </h2>
+            <button onclick="resetFilters()" class="text-xs sm:text-sm font-medium text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                Reset Filters
+            </button>
+        </div>
+
+        <!-- Papers Grid -->
+        <div id="papersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Cards injected by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-4">
+                <i data-lucide="file-search" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">No papers found</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+                We couldn't find any past papers matching your filters. Try adjusting your search or upload a new paper!
+            </p>
+            <button onclick="resetFilters()" class="mt-5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition-colors">
+                Show All Papers
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900 dark:text-white">PastPaperHub.lk</span>
+                <span>•</span>
+                <span>Built for Sri Lankan Students 🇱🇰</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+                <span>All papers are stored locally in your browser (demo mode).</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Preview Paper Modal -->
+    <div id="previewModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-150">
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between p-5 border-b border-slate-200 dark:border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span id="previewBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-100 text-brand-700 dark:bg-brand-900/50 dark:text-brand-300"></span>
+                        <span id="previewTypeBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"></span>
+                    </div>
+                    <h3 id="previewTitle" class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white"></h3>
+                </div>
+                <button onclick="closePreviewModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <!-- Modal Body (Mock PDF Viewer) -->
+            <div class="p-5 bg-slate-100 dark:bg-slate-950">
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 sm:p-8 text-center shadow-inner">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-500 flex items-center justify-center mb-4">
+                        <i data-lucide="file-text" class="w-8 h-8"></i>
+                    </div>
+                    <p id="previewSubtitle" class="text-sm font-semibold text-slate-800 dark:text-slate-200"></p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Department of Examinations, Sri Lanka • PDF Document Preview</p>
+                    
+                    <div class="mt-5 grid grid-cols-3 gap-2 text-xs max-w-md mx-auto">
+                        <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800">
+                            <div class="text-slate-400">Medium</div>
+                            <div id="previewMedium" class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5"></div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800">
+                            <div class="text-slate-400">Year</div>
+                            <div id="previewYear" class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5"></div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800">
+                            <div class="text-slate-400">File Size</div>
+                            <div id="previewSize" class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Footer -->
+            <div class="flex flex-wrap items-center justify-end gap-3 p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <button onclick="closePreviewModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Close</button>
+                <a id="previewDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" onclick="triggerMockDownload(event)" class="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Download PDF</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Paper Modal -->
+    <div id="uploadModal" class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                        <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Upload New Past Paper</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Saved locally so it stays on your site</p>
+                    </div>
+                </div>
+                <button onclick="closeUploadModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="uploadForm" onsubmit="handleUploadSubmit(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Paper Title *</label>
+                    <input type="text" id="upTitle" required placeholder="e.g., 2025 A/L Physics Past Paper" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Exam / Grade *</label>
+                        <select id="upExam" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="A/L">A/L</option>
+                            <option value="O/L">O/L</option>
+                            <option value="Grade 5">Grade 5</option>
+                            <option value="Term Tests">Term Tests</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Subject *</label>
+                        <input type="text" id="upSubject" required placeholder="e.g., Physics, Maths" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Year *</label>
+                        <input type="number" id="upYear" required min="2000" max="2030" value="2025" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Medium *</label>
+                        <select id="upMedium" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="Sinhala">Sinhala</option>
+                            <option value="English">English</option>
+                            <option value="Tamil">Tamil</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">File Size</label>
+                        <input type="text" id="upSize" value="2.1 MB" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">PDF Link (Google Drive / Direct URL)</label>
+                    <input type="url" id="upUrl" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <input type="checkbox" id="upHasMarking" checked class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                    <label for="upHasMarking" class="text-xs font-medium text-slate-700 dark:text-slate-300">Marking Scheme Available (උත්තර පත්‍රය තිබේ)</label>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="closeUploadModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-all active:scale-95">
+                        Add Paper to Library
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-xl">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 dark:text-emerald-600"></i>
+        <span id="toastMessage">Action completed!</span>
+    </div>
+
+    <script>
+        // Default Sri Lankan Past Papers Dataset
+        const defaultPapers = [
+            { id: 1, title: "G.C.E. A/L Combined Mathematics - 2024", exam: "A/L", subject: "Combined Maths", year: 2024, medium: "Sinhala", size: "3.4 MB", hasMarking: true, pdfUrl: "" },
+            { id: 2, title: "G.C.E. A/L Physics Past Paper - 2024", exam: "A/L", subject: "Physics", year: 2024, medium: "English", size: "2.8 MB", hasMarking: true, pdfUrl: "" },
+            { id: 3, title: "G.C.E. A/L ICT (Information Tech) - 2023", exam: "A/L", subject: "ICT", year: 2023, medium: "English", size: "2.1 MB", hasMarking: true, pdfUrl: "" },
+            { id: 4, title: "G.C.E. O/L Mathematics - 2024 (2025 Held)", exam: "O/L", subject: "Mathematics", year: 2024, medium: "Sinhala", size: "2.6 MB", hasMarking: true, pdfUrl: "" },
+            { id: 5, title: "G.C.E. O/L Science Past Paper - 2024", exam: "O/L", subject: "Science", year: 2024, medium: "English", size: "3.1 MB", hasMarking: true, pdfUrl: "" },
+            { id: 6, title: "G.C.E. O/L History (ඉතිහාසය) - 2023", exam: "O/L", subject: "History", year: 2023, medium: "Sinhala", size: "1.9 MB", hasMarking: true, pdfUrl: "" },
+            { id: 7, title: "Grade 5 Scholarship Exam - Paper I & II", exam: "Grade 5", subject: "Scholarship", year: 2025, medium: "Sinhala", size: "2.2 MB", hasMarking: true, pdfUrl: "" },
+            { id: 8, title: "Grade 5 Scholarship Exam - Paper I & II", exam: "Grade 5", subject: "Scholarship", year: 2024, medium: "Tamil", size: "2.0 MB", hasMarking: true, pdfUrl: "" },
+            { id: 9, title: "Western Province 3rd Term Test - English", exam: "Term Tests", subject: "English", year: 2024, medium: "English", size: "1.4 MB", hasMarking: false, pdfUrl: "" },
+            { id: 10, title: "Southern Province 2nd Term Test - Sinhala", exam: "Term Tests", subject: "Sinhala", year: 2024, medium: "Sinhala", size: "1.7 MB", hasMarking: true, pdfUrl: "" },
+            { id: 11, title: "G.C.E. O/L English Language - 2022", exam: "O/L", subject: "English", year: 2022, medium: "English", size: "1.8 MB", hasMarking: true, pdfUrl: "" },
+            { id: 12, title: "G.C.E. A/L Combined Mathematics - 2023", exam: "A/L", subject: "Combined Maths", year: 2023, medium: "Tamil", size: "3.2 MB", hasMarking: true, pdfUrl: "" }
+        ];
+
+        // Load papers from localStorage or use defaults
+        let papers = [];
+        try {
+            const saved = localStorage.getItem('pastPaperHub_papers');
+            papers = saved ? JSON.parse(saved) : [...defaultPapers];
+        } catch (e) {
+            papers = [...defaultPapers];
+        }
+
+        // State
+        let activeExam = 'All';
+        let downloadCount = 12420;
+        let currentPreviewPaper = null;
+
+        // DOM Elements
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const subjectFilter = document.getElementById('subjectFilter');
+        const mediumFilter = document.getElementById('mediumFilter');
+        const yearFilter = document.getElementById('yearFilter');
+        const papersGrid = document.getElementById('papersGrid');
+        const emptyState = document.getElementById('emptyState');
+        const resultsCount = document.getElementById('resultsCount');
+
+        // Dark Mode Init
+        const themeToggle = document.getElementById('themeToggle');
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // Badge Color Helpers
+        function getExamBadgeClasses(exam) {
+            switch(exam) {
+                case 'A/L': return 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300';
+                case 'O/L': return 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300';
+                case 'Grade 5': return 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300';
+                default: return 'bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300';
+            }
+        }
+
+        // Populate Dynamic Dropdowns (Subjects & Years)
+        function populateFilters() {
+            const subjects = [...new Set(papers.map(p => p.subject))].sort();
+            const years = [...new Set(papers.map(p => p.year))].sort((a, b) => b - a);
+
+            const currentSub = subjectFilter.value;
+            subjectFilter.innerHTML = '<option value="All">All Subjects</option>' +
+                subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+            if (subjects.includes(currentSub)) subjectFilter.value = currentSub;
+
+            const currentYear = yearFilter.value;
+            yearFilter.innerHTML = '<option value="All">All Years</option>' +
+                years.map(y => `<option value="${y}">${y}</option>`).join('');
+            if (years.map(String).includes(currentYear)) yearFilter.value = currentYear;
+        }
+
+        // Update Stats Bar
+        function updateStats() {
+            document.getElementById('statTotalPapers').textContent = papers.length;
+            document.getElementById('statMarkingSchemes').textContent = papers.filter(p => p.hasMarking).length;
+            document.getElementById('statDownloads').textContent = (downloadCount / 1000).toFixed(1) + 'K+';
+        }
+
+        // Render Cards
+        function renderPapers() {
+            const query = searchInput.value.trim().toLowerCase();
+            const selectedSubject = subjectFilter.value;
+            const selectedMedium = mediumFilter.value;
+            const selectedYear = yearFilter.value;
+
+            clearSearchBtn.classList.toggle('hidden', query.length === 0);
+
+            const filtered = papers.filter(p => {
+                const matchExam = activeExam === 'All' || p.exam === activeExam;
+                const matchSubject = selectedSubject === 'All' || p.subject === selectedSubject;
+                const matchMedium = selectedMedium === 'All' || p.medium === selectedMedium;
+                const matchYear = selectedYear === 'All' || String(p.year) === selectedYear;
+                const matchQuery = !query || 
+                    p.title.toLowerCase().includes(query) ||
+                    p.subject.toLowerCase().includes(query) ||
+                    p.exam.toLowerCase().includes(query) ||
+                    p.medium.toLowerCase().includes(query) ||
+                    String(p.year).includes(query);
+                return matchExam && matchSubject && matchMedium && matchYear && matchQuery;
+            });
+
+            resultsCount.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                papersGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            papersGrid.innerHTML = filtered.map(paper => `
+                <article class="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:shadow-md hover:border-brand-300 dark:hover:border-brand-700 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${getExamBadgeClasses(paper.exam)}">
+                                ${paper.exam}
+                            </span>
+                            <span class="text-xs font-medium text-slate-400 flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${paper.year}
+                            </span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-base leading-snug group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                            ${paper.title}
+                        </h3>
+                        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">
+                                <i data-lucide="book" class="w-3 h-3"></i> ${paper.subject}
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">
+                                <i data-lucide="globe" class="w-3 h-3"></i> ${paper.medium}
+                            </span>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800">
+                                <i data-lucide="hard-drive" class="w-3 h-3"></i> ${paper.size}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-2">
+                        <button onclick="openPreviewModal(${paper.id}, 'Question Paper')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-all active:scale-95">
+                            <i data-lucide="eye" class="w-3.5 h-3.5"></i> View Paper
+                        </button>
+                        ${paper.hasMarking ? `
+                        <button onclick="openPreviewModal(${paper.id}, 'Marking Scheme')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-xs font-semibold transition-all active:scale-95">
+                            <i data-lucide="check-square" class="w-3.5 h-3.5"></i> Marking
+                        </button>
+                        ` : ''}
+                        <button onclick="quickDownload(${paper.id})" title="Download PDF" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // Exam Tab Click Handlers
+        document.querySelectorAll('.exam-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setExamTab(btn.dataset.exam);
+            });
+        });
+
+        function setExamTab(exam) {
+            activeExam = exam;
+            document.querySelectorAll('.exam-tab').forEach(b => {
+                if (b.dataset.exam === exam) {
+                    b.className = 'exam-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-brand-600 text-white shadow-sm';
+                } else {
+                    b.className = 'exam-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+                }
+            });
+            renderPapers();
+        }
+
+        function quickFilterExam(exam) {
+            setExamTab(exam);
+            window.scrollTo({ top: document.getElementById('examTabs').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        function clearSearch() {
+            searchInput.value = '';
+            renderPapers();
+        }
+
+        function resetFilters() {
+            searchInput.value = '';
+            subjectFilter.value = 'All';
+            mediumFilter.value = 'All';
+            yearFilter.value = 'All';
+            setExamTab('All');
+        }
+
+        // Event Listeners for Filters
+        searchInput.addEventListener('input', renderPapers);
+        subjectFilter.addEventListener('change', renderPapers);
+        mediumFilter.addEventListener('change', renderPapers);
+        yearFilter.addEventListener('change', renderPapers);
+
+        // Preview Modal Functions
+        function openPreviewModal(id, type) {
+            const paper = papers.find(p => p.id === id);
+            if (!paper) return;
+            currentPreviewPaper = paper;
+
+            document.getElementById('previewBadge').textContent = paper.exam;
+            document.getElementById('previewTypeBadge').textContent = type;
+            document.getElementById('previewTitle').textContent = paper.title;
+            document.getElementById('previewSubtitle').textContent = `${paper.subject} • ${type}`;
+            document.getElementById('previewMedium').textContent = paper.medium;
+            document.getElementById('previewYear').textContent = paper.year;
+            document.getElementById('previewSize').textContent = paper.size;
+
+            const dlBtn = document.getElementById('previewDownloadBtn');
+            dlBtn.href = paper.pdfUrl || '#';
+
+            const modal = document.getElementById('previewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('previewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function triggerMockDownload(e) {
+            if (!currentPreviewPaper || !currentPreviewPaper.pdfUrl) {
+                e.preventDefault();
+                downloadCount++;
+                updateStats();
+                showToast(`Downloading "${currentPreviewPaper ? currentPreviewPaper.title : 'Paper'}" (Demo PDF)`);
+            }
+        }
+
+        function quickDownload(id) {
+            const paper = papers.find(p => p.id === id);
+            if (!paper) return;
+            if (paper.pdfUrl) {
+                window.open(paper.pdfUrl, '_blank', 'noopener,noreferrer');
+            } else {
+                downloadCount++;
+                updateStats();
+                showToast(`Downloading "${paper.title}"...`);
+            }
+        }
+
+        // Upload Modal Functions
+        function openUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeUploadModal() {
+            const modal = document.getElementById('uploadModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleUploadSubmit(e) {
+            e.preventDefault();
+            const newPaper = {
+                id: Date.now(),
+                title: document.getElementById('upTitle').value.trim(),
+                exam: document.getElementById('upExam').value,
+                subject: document.getElementById('upSubject').value.trim(),
+                year: parseInt(document.getElementById('upYear').value, 10),
+                medium: document.getElementById('upMedium').value,
+                size: document.getElementById('upSize').value.trim() || '2.0 MB',
+                pdfUrl: document.getElementById('upUrl').value.trim(),
+                hasMarking: document.getElementById('upHasMarking').checked
+            };
+
+            papers.unshift(newPaper);
+            try {
+                localStorage.setItem('pastPaperHub_papers', JSON.stringify(papers));
+            } catch (err) {
+                console.error('Could not save to localStorage', err);
+            }
+
+            document.getElementById('uploadForm').reset();
+            closeUploadModal();
+            populateFilters();
+            updateStats();
+            renderPapers();
+            showToast('New past paper added successfully! 🎉');
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Close modals on backdrop click
+        ['previewModal', 'uploadModal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => {
+                if (e.target.id === id) {
+                    if (id === 'previewModal') closePreviewModal();
+                    if (id === 'uploadModal') closeUploadModal();
+                }
+            });
+        });
+
+        // Initial Boot
+        populateFilters();
+        updateStats();
+        renderPapers();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
